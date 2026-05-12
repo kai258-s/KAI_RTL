@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kai-rtl"
+version = "0.1.0"
+description = "Claude Code-style RTL hardware agent CLI with Icarus and Vivado 2017.4 backends"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "KAI RTL Contributors" }
+]
+keywords = ["rtl", "verilog", "fpga", "vivado", "icarus", "eda", "llm"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = [
+  "openai",
+  "python-dotenv",
+  "requests",
+]
+
+[project.scripts]
+kai = "kai_rtl.shell:main"
+kai-rtl = "kai_rtl.shell:main"
+
+[tool.setuptools]
+packages = [
+  "kai_rtl",
+  "plan",
+  "logic_sim",
+  "logic_sim.orchestrator",
+  "vivado_backend",
+]
+include-package-data = true
+
+[tool.setuptools.package-data]
+kai_rtl = ["README.md"]
+plan = ["README.md"]
+vivado_backend = ["README.md", "*.md"]
+logic_sim = [
+  "README.md",
+  "requirements.txt",
+  "*.md",
+  "*.json",
+  "*.txt",
+  "prompts/**/*.md",
+]

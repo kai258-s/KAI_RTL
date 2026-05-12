@@ -1,0 +1,48 @@
+{
+  "name": "legacy_2x32_datapath_profile",
+  "description": "Optional example profile for projects that intentionally use the historical 2x32 datapath packing rules.",
+  "clock": {
+    "name": "clk",
+    "reset": {
+      "name": "rst_n",
+      "active_low": true,
+      "sync": true
+    }
+  },
+  "interconnect": {
+    "preferred": ["valid_ready", "axi4_stream"],
+    "policy": "streaming_backpressure_required_when_data_flows_between_modules"
+  },
+  "performance": {
+    "preference": "ultra_low_latency",
+    "pipeline_depth": "strictly_controlled"
+  },
+  "width_policy": {
+    "handshake_width": 1,
+    "default_payload_width": 32,
+    "top_level": {
+      "in_data_width": 64,
+      "out_feature_width": 32
+    },
+    "allowed_payload_widths": [32, 64, 128],
+    "forbid_unjustified_nonstandard_widths": true
+  },
+  "port_name_lock": {
+    "reuse_explicit_local_contract_ports": true,
+    "forbid_renaming_explicit_ports": true
+  },
+  "packing_rules": [
+    {
+      "name": "scheme_a_2x32_unpack",
+      "applies_when": "local contract explicitly requires 2x32 channel unpacking",
+      "rules": [
+        "Map top-level in_data[31:0] to feat0_data32.",
+        "Map top-level in_data[63:32] to feat1_data32.",
+        "Upstream submodules must output both feat0_data32 and feat1_data32 as 32-bit payload ports.",
+        "Downstream submodules must receive both feat0_data32 and feat1_data32 as 32-bit payload ports.",
+        "Do not collapse the two channels into a single data_in32 path.",
+        "Do not rename explicit in_data ports unless the local contract already uses the replacement name."
+      ]
+    }
+  ]
+}

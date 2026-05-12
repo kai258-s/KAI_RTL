@@ -1,0 +1,14 @@
+include README.md
+include .env.example
+include logic_sim/README.md
+include logic_sim/requirements.txt
+include logic_sim/*.md
+include logic_sim/*.json
+include logic_sim/*.txt
+recursive-include logic_sim/prompts *.md
+include kai_rtl/README.md
+include plan/README.md
+include vivado_backend/README.md
+include vivado_backend/*.md
+include backend_common/README.md
+include frontend_api/README.md
