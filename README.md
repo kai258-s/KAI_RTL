@@ -55,7 +55,7 @@ python -m pipx ensurepath
 Open a new terminal, then install directly from GitHub:
 
 ```bash
-pipx install git+https://github.com/kai258-s/KAI_RTL-a-agent-for-vivado.git
+pipx install git+https://github.com/kai258-s/KAI_RTL.git
 kai --version
 kai doctor
 ```
@@ -63,8 +63,8 @@ kai doctor
 For development:
 
 ```bash
-git clone https://github.com/kai258-s/KAI_RTL-a-agent-for-vivado.git
-cd KAI_RTL-a-agent-for-vivado
+git clone https://github.com/kai258-s/KAI_RTL.git
+cd KAI_RTL
 pipx install --editable .
 ```
 
@@ -74,7 +74,7 @@ Use this if you want one fixed local environment and a global `kai.cmd`.
 
 ```powershell
 $KaiHome = "$env:USERPROFILE\.kai-rtl"
-$KaiSource = "C:\path\to\KAI_RTL-a-agent-for-vivado"
+$KaiSource = "C:\path\to\KAI_RTL"
 New-Item -ItemType Directory -Force $KaiHome
 python -m venv "$KaiHome\.venv"
 & "$KaiHome\.venv\Scripts\python.exe" -m pip install -e $KaiSource
@@ -104,8 +104,8 @@ kai doctor
 ### Developer install
 
 ```bash
-git clone https://github.com/kai258-s/KAI_RTL-a-agent-for-vivado.git
-cd KAI_RTL-a-agent-for-vivado
+git clone https://github.com/kai258-s/KAI_RTL.git
+cd KAI_RTL
 python -m venv .venv
 ```
 
