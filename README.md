@@ -40,7 +40,7 @@ kai doctor
 Repository URL:
 
 ```text
-https://github.com/kai258-s/KAI_RTL-a-agent-for-vivado
+https://github.com/kai258-s/KAI_RTL
 ```
 
 ### Recommended: pipx
